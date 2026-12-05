@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOSTARA — Tempat yang nyaman untuk pulang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#24364B;--navy2:#344B63;--blue:#7188A2;--paper:#FAF9F6;--ivory:#F3F0E9;--beige:#E8E1D6;--grey:#85847F;--terra:#B98268;--ink:#263443;--line:#dedbd4;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;font-size:14px;line-height:1.65}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+header{height:76px;display:flex;align-items:center;border-bottom:1px solid rgba(36,54,75,.1);background:rgba(250,249,246,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:700;letter-spacing:.15em;font-size:16px}.brand-mark{width:25px;height:25px;border:1.5px solid var(--navy);position:relative;transform:rotate(45deg);border-radius:2px}.brand-mark:after{content:"";position:absolute;inset:5px;border:1px solid var(--terra)}.navlinks{display:flex;gap:32px;color:#586371;font-size:13px}.navlinks a:hover{color:var(--terra)}.nav-actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid var(--navy);padding:11px 19px;background:var(--navy);color:white;transition:.2s;border-radius:3px;font-size:13px;font-weight:600}.btn:hover{background:var(--navy2);transform:translateY(-1px)}.btn.outline{background:transparent;color:var(--navy)}.btn.outline:hover{background:var(--ivory)}.btn.text{background:none;border:0;color:var(--navy);padding:8px}.mobile-menu{display:none}
+.hero{padding:60px 0 70px}.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:50px;align-items:center}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.17em;color:var(--terra);font-weight:700}.hero h1{font-size:clamp(42px,5.1vw,68px);line-height:1.08;max-width:590px;margin:18px 0 22px;color:var(--navy)}.hero p{color:#6e7479;max-width:470px;font-size:15px;margin-bottom:28px}.hero-image{height:480px;position:relative}.hero-image img{width:100%;height:100%;object-fit:cover}.image-note{position:absolute;left:-24px;bottom:24px;background:var(--paper);padding:15px 19px;max-width:210px;border-left:2px solid var(--terra);font-size:12px;color:#646b70}.image-note strong{display:block;color:var(--navy);font-size:13px;margin-bottom:4px}.searchbox{background:white;border:1px solid var(--line);padding:16px;display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;align-items:end;box-shadow:0 8px 26px rgba(40,50,60,.035)}.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--grey);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #e4e1dc;background:#fcfbf9;padding:11px 12px;outline:0;color:var(--ink);border-radius:2px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(113,136,162,.12)}.searchbox .btn{padding:12px 22px}
+.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section-head h2{font-size:42px;line-height:1.15;margin:8px 0;color:var(--navy)}.section-head p{color:var(--grey);margin:0;max-width:430px}.listing-tools{display:flex;gap:10px;align-items:center;margin:0 0 24px;flex-wrap:wrap}.listing-tools select,.listing-tools input{padding:10px 12px;border:1px solid var(--line);background:transparent;min-width:140px;color:var(--ink)}.filters-more{display:flex;gap:8px;flex-wrap:wrap}.filter-chip{padding:8px 12px;border:1px solid var(--line);background:transparent;color:#606a72;font-size:12px;border-radius:2px}.filter-chip.active{background:var(--navy);color:white;border-color:var(--navy)}
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}.property{min-width:0}.property-photo{height:270px;overflow:hidden;position:relative;background:var(--beige)}.property-photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s}.property:hover .property-photo img{transform:scale(1.035)}.property-meta{display:flex;justify-content:space-between;gap:10px;margin-top:15px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)}.property h3{font-family:"DM Serif Display",Georgia,serif;font-size:24px;line-height:1.25;color:var(--navy);font-weight:400;margin:6px 0}.location{color:#72777c;font-size:12px}.price{font-weight:700;color:var(--navy);margin:12px 0 3px;font-size:15px}.price small{font-size:11px;font-weight:400;color:var(--grey)}.amenities{color:#7b7e7d;font-size:12px;margin:8px 0 15px}.property-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}.availability{font-size:12px;color:#68716e}.linkbtn{background:none;border:0;color:var(--navy);font-size:12px;font-weight:700;padding:6px 0;border-bottom:1px solid var(--terra)}.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--grey)}
+.band{background:var(--ivory);padding:62px 0}.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.band-image{height:390px}.band-image img{width:100%;height:100%;object-fit:cover}.band h2{font-size:40px;line-height:1.2;color:var(--navy);margin:14px 0}.steps{display:grid;gap:18px;margin:26px 0}.step{display:grid;grid-template-columns:36px 1fr;gap:13px}.stepnum{font-family:"DM Serif Display";font-size:22px;color:var(--terra)}.step strong{display:block;color:var(--navy);font-size:14px}.step p{margin:2px 0;color:var(--grey);font-size:12px}
+footer{background:var(--navy);color:#e7e9eb;padding:42px 0 24px}.footer-grid{display:flex;justify-content:space-between;gap:35px;align-items:start}.footer-brand{color:white}.footer-grid p{max-width:300px;color:#b9c2cb;font-size:12px}.footer-links{display:flex;gap:25px;color:#d2d9df;font-size:12px}.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:32px;padding-top:16px;display:flex;justify-content:space-between;color:#aab5bf;font-size:11px}.admin-access{color:#bac4ce;cursor:pointer;border:0;background:none;font-size:11px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(22,33,45,.56);z-index:60;display:none;align-items:center;justify-content:center;padding:24px}.modal-backdrop.show{display:flex}.modal{background:var(--paper);width:min(920px,100%);max-height:90vh;overflow:auto;position:relative;box-shadow:0 25px 70px rgba(10,20,30,.22);animation:appear .2s ease}.modal.small{width:min(460px,100%)}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.close{position:absolute;right:15px;top:14px;z-index:2;background:var(--paper);border:1px solid var(--line);width:34px;height:34px;font-size:20px;color:var(--navy)}.detail-layout{display:grid;grid-template-columns:1.05fr .95fr}.detail-gallery{height:100%;min-height:390px}.detail-gallery img{width:100%;height:100%;object-fit:cover}.detail-content{padding:38px 36px}.detail-content h2{font:400 36px "DM Serif Display";line-height:1.15;color:var(--navy);margin:8px 0}.detail-content p{color:#70777b;font-size:13px}.detail-price{font-size:18px;color:var(--navy);font-weight:700;margin:16px 0}.detail-price small{font-weight:400;font-size:12px;color:var(--grey)}.detail-list{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.detail-list span{font-size:11px;border:1px solid var(--line);padding:6px 9px;color:#657078}.modal-form{padding:34px}.modal-form h2{font:400 32px "DM Serif Display";color:var(--navy);margin:0 0 7px}.modal-form>p{font-size:12px;color:var(--grey);margin:0 0 22px}.form-stack{display:grid;gap:14px}.form-stack .btn{margin-top:5px}.notice{background:var(--ivory);border-left:2px solid var(--terra);padding:11px 13px;font-size:11px;color:#686f73;margin:14px 0}.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:white;padding:14px 18px;z-index:100;box-shadow:0 8px 24px #0002;display:none;max-width:340px;font-size:13px}.toast.show{display:block;animation:appear .2s}.account-view{padding:32px}.account-view h2{font:400 32px "DM Serif Display";color:var(--navy)}.booking-row{border-top:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;gap:20px}.status{display:inline-block;font-size:11px;padding:5px 8px;background:var(--ivory);color:var(--navy);border:1px solid var(--line)}.status.approved{background:#e6eee8;color:#44644e}.status.rejected{background:#f2e7e2;color:#8b5543}
+.admin{display:none;position:fixed;inset:0;background:var(--paper);z-index:50;overflow:auto}.admin.show{display:block}.admin-head{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:17px 0;z-index:2}.admin-nav{display:flex;justify-content:space-between;align-items:center}.admin-layout{display:grid;grid-template-columns:210px 1fr;gap:35px;padding:32px 0 60px}.admin-sidebar{border-right:1px solid var(--line);padding-right:20px}.admin-sidebar button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;color:#6b747c;font-size:13px}.admin-sidebar button.active{background:var(--ivory);color:var(--navy);font-weight:700}.admin-main h1{font:400 36px "DM Serif Display";color:var(--navy);margin:0 0 5px}.admin-main>p{color:var(--grey);font-size:12px;margin:0 0 24px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}.stat{background:white;border:1px solid var(--line);padding:18px}.stat label{display:block;color:var(--grey);font-size:11px}.stat strong{font:400 30px "DM Serif Display";color:var(--navy)}.table-wrap{overflow:auto;border:1px solid var(--line);background:white}.table{width:100%;border-collapse:collapse;min-width:650px}.table th,.table td{text-align:left;padding:13px 14px;border-bottom:1px solid #ece9e4;font-size:12px}.table th{background:#f6f4ef;color:#7b7c79;text-transform:uppercase;font-size:10px;letter-spacing:.08em}.table select{padding:7px;border:1px solid var(--line);background:white}.table-action{border:0;background:none;color:var(--terra);font-weight:700}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:white;border:1px solid var(--line);padding:20px;margin-bottom:20px}.admin-form .wide{grid-column:1/-1}.admin-form button{justify-self:start}.mobile-filter{display:none}
+@media(max-width:900px){.hero-grid{gap:28px}.hero-image{height:400px}.searchbox{grid-template-columns:1fr 1fr}.searchbox .btn{grid-column:1/-1}.listings{grid-template-columns:repeat(2,1fr)}.navlinks{gap:18px}.detail-layout{grid-template-columns:1fr}.detail-gallery{height:300px;min-height:0}.admin-layout{grid-template-columns:160px 1fr;gap:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}header{height:65px}.navlinks{display:none}.nav-actions .outline{display:none}.mobile-menu{display:block;border:0;background:none;color:var(--navy);font-size:13px}.hero{padding:35px 0 42px}.hero-grid{grid-template-columns:1fr;gap:25px}.hero h1{font-size:46px}.hero p{font-size:14px}.hero-image{height:320px;margin-left:10px}.image-note{left:-10px;bottom:15px}.searchbox{grid-template-columns:1fr;gap:10px;padding:12px}.searchbox .btn{grid-column:auto}.section{padding:48px 0}.section-head{display:block}.section-head h2{font-size:34px}.section-head p{margin-top:8px}.listings{grid-template-columns:1fr;gap:30px}.property-photo{height:290px}.listing-tools select,.listing-tools input{flex:1;min-width:calc(50% - 8px)}.filters-more{width:100%}.band{padding:42px 0}.band-grid{grid-template-columns:1fr;gap:25px}.band-image{height:280px}.band h2{font-size:34px}.footer-grid{display:block}.footer-links{margin-top:25px;flex-wrap:wrap}.footer-bottom{display:block}.footer-bottom>*{display:block;margin:7px 0}.modal-backdrop{padding:12px}.detail-content{padding:25px 22px}.detail-content h2{font-size:30px}.modal-form{padding:27px 22px}.booking-row{display:block}.booking-row>div+div{margin-top:8px}.admin-layout{grid-template-columns:1fr}.admin-sidebar{border:0;border-bottom:1px solid var(--line);padding:0 0 12px;display:flex;overflow:auto}.admin-sidebar button{white-space:nowrap;width:auto}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.stats{gap:8px}.stat{padding:12px}.admin-main h1{font-size:30px}}
+
+/* Refinement pass: quieter navigation, complete contact footer, full-screen auth */
+.navlinks{align-items:center;gap:30px}.navlinks a{position:relative;padding:8px 0;color:#596674;font-weight:600;font-size:12px;letter-spacing:.01em}.navlinks a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:1px;background:var(--terra);transition:width .2s}.navlinks a:hover:after{width:100%}
+.nav-actions{gap:18px}.nav-login{border:0;background:none;color:var(--navy);font-size:12px;font-weight:700;padding:10px 3px}.nav-login:hover{color:var(--terra)}.nav-signup{display:flex;align-items:center;gap:12px;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:11px 16px;font-size:12px;font-weight:700;transition:.2s}.nav-signup:hover{background:var(--navy2);border-color:var(--navy2)}.nav-signup span{font-size:15px}
+footer{padding:50px 0 24px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.3fr;gap:44px}.footer-intro p{max-width:310px}.footer-contact{display:grid;gap:5px;margin-top:20px;font-size:12px}.footer-contact span{color:#b9c2cb;margin-bottom:3px}.footer-contact a,.footer-column a{color:#e5e9ec;opacity:.9}.footer-contact a:hover,.footer-column a:hover{color:#d4a18a}.footer-column{display:grid;align-content:start;gap:10px;font-size:12px}.footer-column h4{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#b8c4cf;margin:0 0 7px}.footer-column span{color:#b9c2cb;font-size:11px}
+.auth-page{display:none;position:fixed;inset:0;z-index:45;background:var(--paper);overflow:auto}.auth-page.active{display:block}.auth-shell{min-height:100vh;display:grid;grid-template-columns:1.02fr .98fr}.auth-photo{position:relative;min-height:100vh;background:#d8d0c5}.auth-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.auth-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(25,37,50,.45),transparent 55%)}.auth-photo-copy{position:absolute;z-index:1;left:9%;bottom:9%;color:white;max-width:470px}.auth-photo-copy .serif{font-size:48px;line-height:1.1}.auth-photo-copy p{color:#f2eee9;max-width:360px;font-size:13px}.auth-panel{padding:32px clamp(25px,5vw,75px);display:flex;flex-direction:column;min-height:100vh}.auth-top{display:flex;align-items:center;justify-content:space-between}.auth-top .brand{font-size:14px}.auth-back{border:0;background:none;color:#697681;font-size:12px}.auth-content{width:min(410px,100%);margin:auto;padding:48px 0}.auth-content h1{font:400 43px "DM Serif Display";color:var(--navy);line-height:1.13;margin:12px 0}.auth-content>p{font-size:13px;color:var(--grey);margin:0 0 25px}.auth-content .form-stack{gap:15px}.auth-content .btn{width:100%;padding:14px}.auth-switch{text-align:center;font-size:12px;color:var(--grey);margin-top:18px}.auth-switch button{border:0;background:none;color:var(--navy);font-weight:700}.auth-foot{font-size:10px;color:#9a9994;text-align:center;margin-top:20px}.auth-back:hover{color:var(--navy)}
+@media(max-width:640px){.navlinks{display:none}.nav-actions{gap:12px}.nav-signup{padding:9px 12px}.footer-grid{grid-template-columns:1fr;gap:26px}.footer-column{gap:8px}.auth-shell{grid-template-columns:1fr}.auth-photo{display:none}.auth-panel{padding:23px 22px;min-height:100vh}.auth-content{padding:38px 0}.auth-content h1{font-size:38px}}
+
+.navlinks a{font-size:12px;letter-spacing:.035em;padding:10px 2px;color:#65717d;transition:color .18s}.navlinks a:hover{color:var(--navy)}.navlinks a:after{height:2px;bottom:3px}
+.nav-actions{gap:14px}.nav-login{padding:9px 12px;font-size:12px;letter-spacing:.03em}.nav-signup{border-radius:24px;padding:11px 17px;letter-spacing:.02em;border:0;box-shadow:0 3px 10px rgba(36,54,75,.12)}.nav-signup span{font-size:13px}.nav-logout{border:1px solid #d9d6d0;background:transparent;color:var(--navy);padding:10px 17px;border-radius:24px;font-size:12px;font-weight:700;transition:.18s}.nav-logout:hover{border-color:var(--navy);background:var(--ivory)}
+.footer-account{border:0;padding:0;text-align:left;background:none;color:#e5e9ec;font:inherit;font-size:12px;cursor:pointer}.footer-account:hover{color:#d4a18a}
+.account-page{display:none;position:fixed;inset:0;z-index:45;background:var(--paper);overflow:auto}.account-page.active{display:block}.account-head{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:var(--paper)}.account-head-inner{display:flex;align-items:center;justify-content:space-between}.account-page-main{width:min(940px,calc(100% - 36px));margin:65px auto 50px}.account-welcome{background:var(--ivory);padding:34px 40px;margin-bottom:35px;position:relative}.account-welcome .eyebrow{margin-bottom:8px}.account-welcome h1{font:400 42px "DM Serif Display";color:var(--navy);margin:0 0 7px}.account-welcome p{color:var(--grey);font-size:13px;margin:0}.account-section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.account-section-title h2{font:400 28px "DM Serif Display";color:var(--navy);margin:0}.account-booking{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:1fr auto;gap:18px}.account-booking h3{font:400 22px "DM Serif Display";color:var(--navy);margin:0 0 4px}.account-booking p{font-size:12px;color:var(--grey);margin:3px 0}.account-empty{padding:35px 0;border-top:1px solid var(--line);color:var(--grey);font-size:13px}.account-actions{display:flex;gap:12px;align-items:center}.account-page .btn{border-radius:3px}.account-page .nav-logout{margin-left:10px}
+@media(max-width:640px){.nav-signup{border-radius:22px}.account-head{height:65px}.account-page-main{margin:35px auto}.account-welcome{padding:25px 22px}.account-welcome h1{font-size:34px}.account-booking{grid-template-columns:1fr}.account-section-title{display:block}.account-section-title h2{font-size:25px}}
+
+.password-wrap{position:relative;display:flex;align-items:center}.password-wrap input::-ms-reveal,.password-wrap input::-ms-clear{display:none!important;width:0!important;height:0!important}.password-wrap input::-webkit-credentials-auto-fill-button,.password-wrap input::-webkit-password-reveal-button{display:none!important;visibility:hidden!important;pointer-events:none!important;position:absolute!important;right:0!important}.password-wrap input{padding-right:48px!important}.password-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;cursor:pointer;color:#687480;padding:7px;font-size:16px;line-height:1}.password-toggle:focus{outline:2px solid #7188a2;outline-offset:1px;border-radius:4px}.password-toggle .eye-icon{width:20px;height:20px;display:block}.password-toggle .eye-slash{opacity:1;transition:opacity .15s}.password-toggle.revealed .eye-slash{opacity:0}
+.property-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.detail-gallery img{display:block;width:100%;height:100%;object-fit:cover}.hero-image img,.band-image img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:640px){.property-photo{height:290px}}\n</style>
+
+<style>
+.nav-account{border:0;background:transparent;color:var(--navy);font:600 12px Manrope,sans-serif;padding:9px 10px;cursor:pointer;position:relative}
+.nav-account:after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:1px;background:var(--terra);transform:scaleX(0);transition:transform .2s}
+.nav-account:hover:after{transform:scaleX(1)}
+.account-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 32px}
+.account-summary-card{border:1px solid var(--line);background:white;padding:16px 18px}
+.account-summary-card span{display:block;font-size:11px;color:var(--grey);margin-bottom:7px}
+.account-summary-card strong{font:400 27px "DM Serif Display";color:var(--navy)}
+.account-booking-detail{margin-top:12px;background:#f8f7f3;border:1px solid var(--line);padding:13px 15px;font-size:12px;color:#606970;line-height:1.8}
+.account-booking-detail strong{color:var(--navy)}
+@media(max-width:640px){.nav-account{padding:7px 4px;font-size:10px}.account-summary{gap:7px}.account-summary-card{padding:12px 10px}.account-summary-card strong{font-size:22px}.account-summary-card span{font-size:10px}}
+.property-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.detail-gallery img{display:block;width:100%;height:100%;object-fit:cover}.hero-image img,.band-image img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:640px){.property-photo{height:290px}}\n</style>
+
+<style>
+/* Responsive repair */
+img{max-width:100%}
+@media(max-width:900px){
+ .wrap{width:min(100% - 36px,1160px)}
+ .hero-grid{gap:28px}.hero-image{height:390px}
+ .searchbox{grid-template-columns:1fr 1fr}.searchbox .btn{width:100%}
+ .listings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .band-grid{gap:28px}.band-image{height:320px}
+ .detail-layout{grid-template-columns:1fr}.detail-gallery{height:280px;min-height:0}
+ .admin-layout{grid-template-columns:170px 1fr;gap:20px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+ body{font-size:13px}.wrap{width:calc(100% - 30px)}
+ header{height:66px}.nav{gap:8px}.brand{font-size:14px;gap:8px}.brand-mark{width:22px;height:22px}
+ .navlinks{display:none!important}.nav-actions{gap:7px}.nav-login{padding:8px 6px;font-size:11px}.nav-signup,.nav-logout{padding:9px 12px;font-size:11px}
+ .hero{padding:34px 0 42px}.hero-grid{grid-template-columns:1fr;gap:22px}.hero h1{font-size:clamp(36px,10vw,48px);margin:12px 0}.hero p{font-size:13px;margin-bottom:20px}.hero-image{height:260px}.image-note{left:10px;bottom:10px;padding:10px 12px}
+ .searchbox{grid-template-columns:1fr;gap:10px;padding:13px}.searchbox .btn{padding:12px}
+ .section{padding:44px 0}.section-head{display:block}.section-head h2{font-size:32px;margin:7px 0}.section-head p{margin-top:8px}
+ .listing-tools{display:grid;grid-template-columns:1fr 1fr}.listing-tools input,.listing-tools select{width:100%;min-width:0}.filters-more{grid-column:1/-1}
+ .listings{grid-template-columns:1fr;gap:24px}.property-photo{height:250px}.property h3{font-size:23px}
+ .band{padding:40px 0}.band-grid{grid-template-columns:1fr}.band-image{height:250px}.band h2{font-size:32px}
+ .footer-grid{display:grid;grid-template-columns:1fr;gap:20px}.footer-links{flex-wrap:wrap;gap:14px}.footer-bottom{display:grid;gap:8px}
+ .modal-backdrop{padding:10px;align-items:flex-end}.modal{max-height:92vh}.detail-layout{grid-template-columns:1fr}.detail-gallery{height:210px}.detail-content{padding:24px 20px}.detail-content h2{font-size:30px}.modal-form{padding:24px 18px}
+ .auth-shell{grid-template-columns:1fr!important;min-height:100dvh}.auth-photo{display:none!important}.auth-panel{padding:18px 18px 24px;min-height:100dvh}.auth-content{padding:30px 0;margin:auto;width:100%;max-width:420px}.auth-content h1{font-size:clamp(32px,9vw,39px)}.auth-top{gap:12px}.auth-back{font-size:11px;white-space:nowrap}.auth-foot{margin-top:18px}
+ .account-head{height:auto;min-height:62px;padding:10px 0}.account-head-inner{gap:8px}.account-actions{display:flex;gap:5px;align-items:center}.account-actions .auth-back{padding:6px}.account-page-main{width:calc(100% - 30px);margin:25px auto}.account-welcome{padding:23px 18px}.account-welcome h1{font-size:32px}.account-section-title{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.account-section-title h2{font-size:24px}.account-booking{grid-template-columns:1fr;gap:10px}
+ .admin-layout{grid-template-columns:1fr;gap:15px;padding-top:18px}.admin-sidebar{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;display:flex;overflow-x:auto}.admin-sidebar button{min-width:max-content;width:auto}.stats{grid-template-columns:1fr 1fr}.table-wrap{overflow-x:auto}
+}
+.property-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.detail-gallery img{display:block;width:100%;height:100%;object-fit:cover}.hero-image img,.band-image img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:640px){.property-photo{height:290px}}\n</style>
+<style>
+.nav-actions{position:relative;z-index:25}.auth-page{z-index:65}.admin{z-index:70}.modal-backdrop{z-index:80}.auth-page.active{pointer-events:auto}
+.nav-account{border:0;background:transparent;color:var(--navy);font:600 12px Manrope,sans-serif;padding:9px 10px;cursor:pointer;position:relative}.nav-account:after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:1px;background:var(--terra);transform:scaleX(0);transition:transform .2s}.nav-account:hover:after{transform:scaleX(1)}
+@media(max-width:640px){.nav-account{padding:7px 4px;font-size:10px}.auth-shell{grid-template-columns:1fr}.auth-photo{display:none}.auth-panel{padding:18px;min-height:100dvh}.auth-content{padding:30px 0}.auth-content h1{font-size:clamp(32px,9vw,39px)}.admin-layout{grid-template-columns:1fr}.admin-sidebar{display:flex;overflow:auto;border:0;border-bottom:1px solid var(--line);padding-bottom:8px}.admin-sidebar button{min-width:max-content;width:auto}.table-wrap{overflow:auto}}
+.property-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.detail-gallery img{display:block;width:100%;height:100%;object-fit:cover}.hero-image img,.band-image img{display:block;width:100%;height:100%;object-fit:cover}@media(max-width:640px){.property-photo{height:290px}}\n</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="brand-mark"></span><span>KOSTARA</span></a>
+<nav class="navlinks"><a href="#cari">Cari Kos</a><a href="#cara">Cara Booking</a><a href="#tentang">Tentang Kami</a></nav>
+<div class="nav-actions" id="nav-actions"><button class="nav-login" onclick="authPage('login')">Masuk</button><button class="nav-signup" onclick="authPage('register')">Daftar <span aria-hidden="true">↗</span></button></div>
+</div></header>
+<main id="home">
+<section class="hero wrap">
+<div class="hero-grid"><div>
+<div class="eyebrow">KOSTARA · PALU</div>
+<h1 class="serif">Temukan tempat yang nyaman untuk pulang.</h1>
+<p>Temukan kos yang sesuai kebutuhan dan budget-mu. Kami bantu proses booking hingga mendapat konfirmasi dari admin.</p>
+<div class="searchbox" id="search-form">
+<div class="field"><label>Lokasi</label><input id="search-location" placeholder="Area atau nama jalan"></div>
+<div class="field"><label>Tipe kos</label><select id="search-type"><option value="">Semua tipe</option><option>Putra</option><option>Putri</option><option>Campur</option></select></div>
+<div class="field"><label>Budget per bulan</label><select id="search-price"><option value="">Semua harga</option><option value="1000000">Di bawah Rp1 juta</option><option value="1500000">Di bawah Rp1,5 juta</option><option value="2000000">Di bawah Rp2 juta</option></select></div>
+<button class="btn" onclick="applyFilters()">Cari Kos</button>
+</div>
+</div><div class="hero-image"><img src="https://images.pexels.com/photos/14784255/pexels-photo-14784255.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Interior kamar hangat dengan cahaya alami"><div class="image-note"><strong>Ruang untuk beristirahat.</strong>Mulai pencarian dari tempat yang terasa seperti rumah.</div></div></div>
+</section>
+<section class="section wrap" id="cari">
+<div class="section-head"><div><div class="eyebrow">DIPILIH UNTUKMU</div><h2 class="serif">Pilihan tempat tinggal</h2></div><p>Beberapa tempat yang mungkin cocok dengan keseharianmu.</p></div>
+<div class="listing-tools"><input id="filter-location" placeholder="Cari area di Palu" oninput="renderListings()"><select id="filter-type" onchange="renderListings()"><option value="">Semua tipe kos</option><option>Putra</option><option>Putri</option><option>Campur</option></select><select id="filter-max" onchange="renderListings()"><option value="">Harga maksimum</option><option value="1000000">Rp1 juta</option><option value="1500000">Rp1,5 juta</option><option value="2000000">Rp2 juta</option><option value="2500000">Rp2,5 juta</option></select>
+<div class="filters-more"><button class="filter-chip" data-fac="AC" onclick="toggleFacility(this)">AC</button><button class="filter-chip" data-fac="Wi-Fi" onclick="toggleFacility(this)">Wi-Fi</button><button class="filter-chip" data-fac="Kamar mandi dalam" onclick="toggleFacility(this)">Kamar mandi dalam</button><button class="filter-chip" data-fac="Parkir" onclick="toggleFacility(this)">Parkir</button></div>
+</div><div class="listings" id="listing-grid"></div>
+</section>
+<section class="band" id="cara"><div class="wrap band-grid"><div class="band-image"><img src="https://images.pexels.com/photos/12277297/pexels-photo-12277297.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Ruang interior sederhana dengan tekstur natural"></div><div><div class="eyebrow">LANGKAH YANG MUDAH</div><h2 class="serif">Kami bantu sampai kamu mendapat kepastian.</h2><p style="color:var(--grey)">Tidak perlu menebak-nebak apakah kamar masih tersedia. Tim KOSTARA akan meneruskan permintaanmu dan menghubungi pemilik kos.</p><div class="steps"><div class="step"><span class="stepnum">01</span><div><strong>Temukan kos yang cocok</strong><p>Jelajahi pilihan dan lihat detail fasilitas serta harga.</p></div></div><div class="step"><span class="stepnum">02</span><div><strong>Kirim permintaan booking</strong><p>Isi rencana tinggalmu. Permintaan akan masuk ke tim KOSTARA.</p></div></div><div class="step"><span class="stepnum">03</span><div><strong>Tunggu konfirmasi</strong><p>Kami mengecek ketersediaan ke pemilik dan mengabari hasilnya.</p></div></div></div><button class="btn" onclick="document.querySelector('#cari').scrollIntoView({behavior:'smooth'})">Mulai mencari</button></div></div></section>
+<section class="section wrap" id="tentang"><div class="section-head"><div><div class="eyebrow">TENTANG KOSTARA</div><h2 class="serif">Bukan hanya kamar.</h2></div><p>Kami percaya tempat tinggal yang tepat membuat hari-hari terasa lebih ringan. KOSTARA hadir untuk membantu pencarian kos yang lebih jelas, nyaman, dan manusiawi.</p></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid"><div class="footer-intro"><a class="brand footer-brand" href="#"><span class="brand-mark"></span><span>KOSTARA</span></a><p>Menemukan tempat yang tepat untuk tinggal, dengan proses yang lebih mudah dan jelas.</p><div class="footer-contact"><span>Butuh bantuan mencari kos?</span><a href="mailto:halo@kostara.id">halo@kostara.id</a><a href="https://wa.me/6281250002026" target="_blank" rel="noopener">WhatsApp: 0812-5000-2026</a></div></div><div class="footer-column"><h4>Jelajahi</h4><a href="#cari">Cari Kos</a><a href="#cara">Cara Booking</a><a href="#tentang">Tentang Kami</a><button class="footer-account" onclick="showAccount()">Status booking / Akun</button></div><div class="footer-column"><h4>Hubungi</h4><span>Palu, Sulawesi Tengah</span><a href="mailto:halo@kostara.id">halo@kostara.id</a><a href="https://wa.me/6281250002026" target="_blank" rel="noopener">WhatsApp kami</a><span>Senin–Sabtu · 09.00–17.00 WITA</span></div></div><div class="footer-bottom"><span>© 2026 KOSTARA. Prototype marketplace kos.</span><button class="admin-access" type="button" onclick="adminLoginPage()">Portal Pengelola</button></div></div></footer>
+
+<section class="auth-page" id="auth-page" aria-hidden="true"></section><section class="account-page" id="account-page" aria-hidden="true"></section>
+<div class="modal-backdrop" id="modal" onclick="backdropClose(event)"><div class="modal" id="modal-content"><button class="close" onclick="closeModal()">×</button><div id="modal-body"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="admin" id="admin"><div class="admin-head"><div class="wrap admin-nav"><a class="brand" href="#"><span class="brand-mark"></span><span>KOSTARA <small style="letter-spacing:0;font-weight:400">ADMIN</small></span></a><button class="btn outline" onclick="closeAdmin()">Kembali ke website</button></div></div><div class="wrap admin-layout"><aside class="admin-sidebar"><button class="active" onclick="adminTab('summary',this)">Ringkasan</button><button onclick="adminTab('bookings',this)">Booking</button><button onclick="adminTab('catalog',this)">Katalog Kos</button><button onclick="adminTab('people',this)">Data Penghuni</button></aside><div class="admin-main" id="admin-content"></div></div></div>
+
+<script>
+const API = "/api";
+let properties = [];
+let bookings = [];
+let currentUser = null;
+let adminData = {};
+let selectedFacilities = [];
+let editingPropertyId = null;
+let authToken = sessionStorage.getItem("kostara_token") || "";
+
+function money(n){return "Rp"+Number(n||0).toLocaleString("id-ID")}
+function toast(msg){
+  const t=document.getElementById("toast");
+  if(!t)return;
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(window.kostaraToastTimer);
+  window.kostaraToastTimer=setTimeout(()=>t.classList.remove("show"),3500);
+}
+function imageUrl(path){
+  if(!path)return "https://images.unsplash.com/photo-1616486338812-3d6972c4c2c1?auto=format&fit=crop&w=1000&q=85";
+  if(/^https?:\/\//i.test(path))return path;
+  return path.startsWith("/")?path:"/"+path;
+}
+function normalizeProperty(p){
+  const facilities=Array.isArray(p.facilities)?p.facilities:String(p.facilities||"").split(",").map(x=>x.trim()).filter(Boolean);
+  const area=p.city||p.address||"Palu";
+  const image=imageUrl(p.image);
+  return {...p,id:Number(p.id),area,available:Number(p.available_rooms??p.available??0),
+    facilities,image,photos:[image],environment:p.environment||"Area sekitar properti.",
+    description:p.description||"Informasi kos akan dilengkapi."};
+}
+async function api(path, options={}){
+  const headers={...(options.headers||{})};
+  if(authToken)headers.Authorization="Bearer "+authToken;
+  if(!(options.body instanceof FormData) && options.body!==undefined)headers["Content-Type"]="application/json";
+  const response=await fetch(API+path,{...options,headers});
+  let result={};
+  try{result=await response.json()}catch(e){}
+  if(!response.ok){
+    if(response.status===401){authToken="";sessionStorage.removeItem("kostara_token");}
+    throw new Error(result.message||"Permintaan ke server gagal.");
+  }
+  return result;
+}
+async function loadProperties(){
+  try{
+    const result=await api("/properties");
+    properties=(result.data||[]).map(normalizeProperty);
+    renderListings();
+  }catch(error){
+    console.error(error);
+    const grid=document.getElementById("listing-grid");
+    if(grid)grid.innerHTML='<div class="empty">Data kos belum dapat dimuat. Pastikan server dan database KOSTARA aktif, lalu muat ulang halaman.</div>';
+  }
+}
+function renderListings(){
+  const locationInput=document.getElementById("filter-location");
+  const searchLocation=document.getElementById("search-location");
+  const typeInput=document.getElementById("filter-type");
+  const searchType=document.getElementById("search-type");
+  const maxInput=document.getElementById("filter-max");
+  const searchPrice=document.getElementById("search-price");
+  if(!locationInput||!typeInput||!maxInput)return;
+  const loc=(locationInput.value||searchLocation?.value||"").toLowerCase();
+  const typ=typeInput.value||searchType?.value||"";
+  const max=maxInput.value||searchPrice?.value||"";
+  const filtered=properties.filter(p=>
+    (!loc||String(p.area).toLowerCase().includes(loc)||String(p.name).toLowerCase().includes(loc)||String(p.address).toLowerCase().includes(loc))&&
+    (!typ||p.type===typ)&&(!max||Number(p.price)<=Number(max))&&
+    selectedFacilities.every(f=>p.facilities.some(x=>x.toLowerCase().includes(f.toLowerCase())))
+  );
+  const grid=document.getElementById("listing-grid");
+  if(!grid)return;
+  if(!filtered.length){grid.innerHTML='<div class="empty">Belum ada kos yang sesuai dengan filter ini. Coba ubah pencarianmu.</div>';return;}
+  grid.innerHTML=filtered.map(p=>`
+    <article class="property">
+      <div class="property-photo"><img src="${escapeHtml(imageUrl(p.image))}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1616486338812-3d6972c4c2c1?auto=format&fit=crop&w=1000&q=85'"></div>
+      <div class="property-meta"><span>${escapeHtml(p.type||"Kos")} · Kos</span><span>${p.available} kamar tersedia</span></div>
+      <h3>${escapeHtml(p.name)}</h3><div class="location">${escapeHtml(p.area)}</div>
+      <div class="price">${money(p.price)} <small>/ bulan</small></div>
+      <div class="amenities">${p.facilities.slice(0,3).map(escapeHtml).join(" · ")}</div>
+      <div class="property-bottom"><span class="availability">${p.available>0?"Tersedia":"Kamar penuh"}</span><button class="linkbtn" onclick="showDetail(${p.id})">Lihat detail</button></div>
+    </article>`).join("");
+}
+function escapeHtml(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function applyFilters(){
+  document.getElementById("filter-location").value=document.getElementById("search-location").value;
+  document.getElementById("filter-type").value=document.getElementById("search-type").value;
+  document.getElementById("filter-max").value=document.getElementById("search-price").value;
+  renderListings();document.getElementById("cari").scrollIntoView({behavior:"smooth"});
+}
+function toggleFacility(el){
+  el.classList.toggle("active");
+  const f=el.dataset.fac;
+  if(el.classList.contains("active")){if(!selectedFacilities.includes(f))selectedFacilities.push(f);}
+  else selectedFacilities=selectedFacilities.filter(x=>x!==f);
+  renderListings();
+}
+function showDetail(id){
+  const p=properties.find(x=>x.id===Number(id));if(!p)return;
+  document.getElementById("modal-content").className="modal";
+  document.getElementById("modal-body").innerHTML=`
+    <div class="detail-layout"><div class="detail-gallery"><img src="${escapeHtml(imageUrl(p.image))}" alt="${escapeHtml(p.name)}" onerror="this.src='https://images.unsplash.com/photo-1616486338812-3d6972c4c2c1?auto=format&fit=crop&w=1000&q=85'"></div>
+    <div class="detail-content"><div class="eyebrow">${escapeHtml(p.type)} · ${escapeHtml(p.area)}</div><h2>${escapeHtml(p.name)}</h2>
+    <p>${escapeHtml(p.address)}</p><div class="detail-price">${money(p.price)} <small>/ bulan</small></div>
+    <p>${escapeHtml(p.description)}</p><div class="detail-list">${p.facilities.map(x=>`<span>${escapeHtml(x)}</span>`).join("")}</div>
+    <p><strong style="color:var(--navy)">Lingkungan</strong><br>${escapeHtml(p.environment)}</p>
+    <p>${p.available} kamar tersedia saat ini.</p>
+    <div class="notice">Permintaan booking belum menjadi konfirmasi kamar. Admin KOSTARA akan memeriksa permintaan booking.</div>
+    ${currentUser?.role==="admin"?'<div class="notice">Akun admin tidak dapat mengajukan booking. Silakan gunakan akun pelanggan.</div>':`<button class="btn" ${p.available<=0?"disabled":""} onclick="startBooking(${p.id})">Ajukan booking</button>`}</div></div>`;
+  openModal();
+}
+function openModal(){document.getElementById("modal").classList.add("show");document.body.style.overflow="hidden";}
+function closeModal(){document.getElementById("modal").classList.remove("show");if(!document.getElementById("auth-page").classList.contains("active")&&!document.getElementById("account-page").classList.contains("active"))document.body.style.overflow="";}
+function backdropClose(e){if(e.target.id==="modal")closeModal();}
+function authPage(mode){
+  mode=mode==="register"?"register":mode==="admin"?"admin":"login";
+  closeModal();const page=document.getElementById("auth-page");
+  page.classList.add("active");page.setAttribute("aria-hidden","false");
+  const photo=mode==="admin"?"https://images.pexels.com/photos/12277297/pexels-photo-12277297.jpeg?auto=compress&cs=tinysrgb&w=1400":mode==="login"?"https://images.pexels.com/photos/14784255/pexels-photo-14784255.jpeg?auto=compress&cs=tinysrgb&w=1400":"https://images.pexels.com/photos/12277297/pexels-photo-12277297.jpeg?auto=compress&cs=tinysrgb&w=1400";
+  page.innerHTML=`<div class="auth-shell"><div class="auth-photo"><img src="${photo}" alt="Interior hunian"><div class="auth-photo-copy"><div class="eyebrow" style="color:#e5c3b2">KOSTARA · PALU</div><div class="serif">Ruang baru untuk cerita berikutnya.</div><p>Pencarian tempat tinggal yang lebih sederhana dan jelas.</p></div></div><div class="auth-panel"><div class="auth-top"><a class="brand" href="#" onclick="exitAuth();return false"><span class="brand-mark"></span><span>KOSTARA</span></a><button type="button" class="auth-back" onclick="exitAuth()">← Kembali ke beranda</button></div><div class="auth-content">${authMarkup(mode)}</div><div class="auth-foot">Dengan melanjutkan, kamu menyetujui ketentuan layanan KOSTARA.</div></div></div>`;
+  document.body.style.overflow="hidden";window.scrollTo(0,0);setTimeout(()=>document.getElementById("auth-email")?.focus(),50);
+}
+function passwordToggleMarkup(label="Tampilkan password"){
+  return `<button type="button" class="password-toggle" aria-label="${label}" title="${label}" onclick="togglePassword(this)"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18"/></svg></button>`;
+}
+function authMarkup(mode){
+  if(mode==="admin")return `<div class="eyebrow">PANEL ADMIN KOSTARA</div><h1>Masuk ke ruang pengelola.</h1><p>Login khusus admin untuk mengelola katalog dan booking.</p><form class="form-stack" onsubmit="submitAuth(event,'admin')"><div id="admin-login-error" role="alert" style="display:none;color:#a33;background:#fff1ed;padding:10px 12px;border-radius:8px"></div><div class="field"><label for="auth-email">Email admin</label><input id="auth-email" type="email" autocomplete="username" placeholder="Email admin" required></div><div class="field"><label for="auth-password">Password</label><div class="password-wrap"><input id="auth-password" type="password" autocomplete="current-password" placeholder="Password admin" required>${passwordToggleMarkup()}</div></div><button type="submit" class="btn">Masuk dashboard admin</button></form><div class="auth-switch"><button type="button" onclick="authPage('login')">← Login pengguna</button></div>`;
+  return `<div class="eyebrow">${mode==="login"?"AKUN KOSTARA":"MEMULAI PENCARIAN"}</div><h1>${mode==="login"?"Senang melihatmu lagi.":"Temukan kos dengan lebih mudah."}</h1><p>${mode==="login"?"Masuk untuk memantau permintaan booking.":"Buat akun agar bisa mengirim permintaan booking."}</p><form class="form-stack" onsubmit="submitAuth(event,'${mode}')">${mode==="register"?'<div class="field"><label for="auth-name">Nama lengkap</label><input id="auth-name" autocomplete="name" placeholder="Nama kamu" required></div>':''}<div class="field"><label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="email" placeholder="nama@email.com" required></div><div class="field"><label for="auth-password">Password</label><div class="password-wrap"><input id="auth-password" type="password" autocomplete="${mode==="login"?"current-password":"new-password"}" minlength="6" required>${passwordToggleMarkup()}</div></div><button type="submit" class="btn">${mode==="login"?"Masuk ke akun":"Buat akun"}</button></form><div class="auth-switch">${mode==="login"?"Belum punya akun?":"Sudah terdaftar?"}<button type="button" onclick="authPage('${mode==="login"?"register":"login"}')">${mode==="login"?"Daftar sekarang":"Masuk"}</button></div>`;
+}
+function exitAuth(){const page=document.getElementById("auth-page");page.classList.remove("active");page.setAttribute("aria-hidden","true");document.body.style.overflow="";window.scrollTo(0,0);}
+function adminLoginPage(){authPage("admin");}
+async function submitAuth(e,mode){
+  e.preventDefault();
+  const email=document.getElementById("auth-email").value.trim().toLowerCase();
+  const password=document.getElementById("auth-password").value;
+  try{
+    if(mode==="register"){
+      const name=document.getElementById("auth-name").value.trim();
+      await api("/register",{method:"POST",body:JSON.stringify({name,email,password})});
+      const result=await api("/login",{method:"POST",body:JSON.stringify({email,password})});
+      authToken=result.token;sessionStorage.setItem("kostara_token",authToken);currentUser=result.user;
+    }else{
+      const result=await api("/login",{method:"POST",body:JSON.stringify({email,password})});
+      if(mode==="admin"&&result.user.role!=="admin")throw new Error("Akun ini bukan akun admin.");
+      if(mode!=="admin"&&result.user.role==="admin")throw new Error("Gunakan halaman login admin.");
+      authToken=result.token;sessionStorage.setItem("kostara_token",authToken);currentUser=result.user;
+    }
+    exitAuth();updateNavbar();
+    if(currentUser.role==="admin"){openAdmin();toast("Login admin berhasil.");}
+    else toast("Berhasil masuk. Selamat datang, "+currentUser.name.split(" ")[0]+".");
+  }catch(error){
+    const err=document.getElementById("admin-login-error");
+    if(err){err.textContent=error.message;err.style.display="block";}
+    toast(error.message);
+  }
+}
+function togglePassword(btn){
+  const input=btn?.parentElement?.querySelector("input");
+  if(!input)return;
+  const revealed=input.type==="password";
+  input.type=revealed?"text":"password";
+  btn.classList.toggle("revealed",revealed);
+  btn.setAttribute("aria-label",revealed?"Sembunyikan password":"Tampilkan password");
+  btn.title=revealed?"Sembunyikan password":"Tampilkan password";
+}
+function startBooking(id){
+  if(!currentUser){toast("Masuk atau daftar terlebih dahulu untuk booking.");authPage("login");return;}
+  if(currentUser.role!=="user"){toast("Hanya akun pelanggan yang dapat mengajukan booking.");return;}
+  const p=properties.find(x=>x.id===Number(id));if(!p)return;
+  document.getElementById("modal-content").className="modal small";
+  document.getElementById("modal-body").innerHTML=`<div class="modal-form"><h2>Ajukan booking</h2><p>Permintaan untuk <strong>${escapeHtml(p.name)}</strong>.</p><form class="form-stack" onsubmit="submitBooking(event,${p.id})"><div class="field"><label>Rencana tanggal masuk</label><input id="book-date" type="date" min="${new Date().toISOString().slice(0,10)}" required></div><div class="field"><label>Durasi sewa</label><select id="book-duration"><option value="1">1 bulan</option><option value="3">3 bulan</option><option value="6">6 bulan</option><option value="12">12 bulan</option></select></div><div class="notice">Status awal permintaan adalah menunggu konfirmasi admin.</div><button class="btn">Kirim permintaan</button></form></div>`;
+}
+async function submitBooking(e,id){
+  e.preventDefault();
+  try{
+    await api("/bookings",{method:"POST",body:JSON.stringify({
+      property_id:Number(id),check_in:document.getElementById("book-date").value,
+      duration_months:Number(document.getElementById("book-duration").value)
+    })});
+    closeModal();toast("Permintaan booking berhasil dikirim.");if(document.getElementById("account-page").classList.contains("active"))showAccount();
+  }catch(error){toast(error.message);}
+}
+async function showAccount(){
+  if(!currentUser){authPage("login");return;}
+  try{
+    const result=await api("/bookings/my");const mine=result.data||[];
+    closeModal();exitAuth();const page=document.getElementById("account-page");
+    page.classList.add("active");page.setAttribute("aria-hidden","false");
+    page.innerHTML=`<div class="account-head"><div class="wrap account-head-inner"><a class="brand" href="#" onclick="closeAccountPage();return false"><span class="brand-mark"></span><span>KOSTARA</span></a><div class="account-actions"><button class="auth-back" onclick="closeAccountPage()">← Kembali ke website</button><button class="nav-logout" onclick="logout()">Keluar</button></div></div></div><main class="account-page-main"><div class="account-welcome"><div class="eyebrow">AREA PENGGUNA</div><h1>Halo, ${escapeHtml(currentUser.name.split(" ")[0])}.</h1><p>Berikut perkembangan permintaan booking-mu.</p></div><div class="account-section-title"><div><div class="eyebrow">AKTIVITAS</div><h2>Permintaan booking</h2></div><button class="btn outline" onclick="closeAccountPage();document.querySelector('#cari').scrollIntoView({behavior:'smooth'})">Cari kos lainnya</button></div>${mine.length?mine.map(b=>`<article class="account-booking"><div><h3>${escapeHtml(b.property_name)}</h3><p>Rencana masuk: ${escapeHtml(String(b.check_in).slice(0,10))} · Durasi ${b.duration_months} bulan</p></div><div><span class="status ${b.status==="approved"?"approved":b.status==="rejected"?"rejected":""}">${statusLabel(b.status)}</span></div></article>`).join(""):'<div class="account-empty">Belum ada booking yang kamu ajukan.</div>'}</main>`;
+    window.scrollTo(0,0);
+  }catch(error){toast(error.message);}
+}
+function statusLabel(status){return ({pending:"Menunggu Konfirmasi Admin",approved:"Disetujui",rejected:"Ditolak",cancelled:"Dibatalkan"})[status]||status;}
+function closeAccountPage(){const p=document.getElementById("account-page");p.classList.remove("active");p.setAttribute("aria-hidden","true");window.scrollTo(0,0);}
+function updateNavbar(){
+  const a=document.getElementById("nav-actions");if(!a)return;
+  if(currentUser)a.innerHTML=`<button class="nav-account" onclick="${currentUser.role==="admin"?"openAdmin()":"showAccount()"}">${currentUser.role==="admin"?"Dashboard Admin":"Aktivitas saya"}</button><button class="nav-logout" onclick="logout()">Keluar</button>`;
+  else a.innerHTML=`<button class="nav-login" onclick="authPage('login')">Masuk</button><button class="nav-signup" onclick="authPage('register')">Daftar <span aria-hidden="true">↗</span></button>`;
+}
+function logout(){
+  authToken="";currentUser=null;sessionStorage.removeItem("kostara_token");closeModal();closeAccountPage();
+  document.getElementById("admin").classList.remove("show");updateNavbar();toast("Kamu telah keluar.");
+}
+async function restoreSession(){
+  if(!authToken){updateNavbar();return;}
+  try{const result=await api("/profile");currentUser=result.data;updateNavbar();}
+  catch(e){authToken="";currentUser=null;sessionStorage.removeItem("kostara_token");updateNavbar();}
+}
+async function openAdmin(){
+  if(!currentUser||currentUser.role!=="admin"){adminLoginPage();return;}
+  try{await loadAdminSummary();document.getElementById("admin").classList.add("show");document.body.style.overflow="";await adminTab("summary",document.querySelector(".admin-sidebar button"));}
+  catch(error){toast(error.message);}
+}
+function closeAdmin(){document.getElementById("admin").classList.remove("show");document.body.style.overflow="";renderListings();}
+async function loadAdminSummary(){
+  const r=await api("/admin/dashboard");adminData.dashboard=r.data;
+}
+async function adminTab(tab,el){
+  if(!currentUser||currentUser.role!=="admin"){adminLoginPage();return;}
+  document.querySelectorAll(".admin-sidebar button").forEach(b=>b.classList.remove("active"));if(el)el.classList.add("active");
+  const c=document.getElementById("admin-content");c.innerHTML="<p>Memuat data...</p>";
+  try{
+    if(tab==="summary"){
+      await loadAdminSummary();
+      const d=adminData.dashboard||{};
+      const r=await api("/admin/bookings");bookings=r.data||[];
+      c.innerHTML=`<h1>Ringkasan</h1><p>Ikhtisar operasional KOSTARA.</p><div class="stats"><div class="stat"><label>Total katalog kos</label><strong>${d.total_properties||0}</strong></div><div class="stat"><label>Booking masuk</label><strong>${d.total_bookings||0}</strong></div><div class="stat"><label>Menunggu konfirmasi</label><strong>${d.pending_bookings||0}</strong></div><div class="stat"><label>Total pengguna</label><strong>${d.total_users||0}</strong></div></div><h3 style="font:400 24px 'DM Serif Display';color:var(--navy)">Booking terbaru</h3>${bookingTable(bookings.slice(0,5))}`;
+    }else if(tab==="bookings"){
+      const r=await api("/admin/bookings");bookings=r.data||[];
+      c.innerHTML=`<h1>Booking</h1><p>Periksa permintaan dan perbarui status booking.</p>${bookingTable(bookings)}`;
+    }else if(tab==="catalog"){
+      const r=await api("/admin/properties");properties=(r.data||[]).map(normalizeProperty);
+      c.innerHTML=`<h1>Katalog Kos</h1><p>Kelola informasi properti. Foto dapat diunggah langsung dari perangkat.</p>
+      <form class="admin-form" id="property-form" onsubmit="saveProperty(event)">
+      <div class="field"><label>Nama kos</label><input id="new-name" required></div>
+      <div class="field"><label>Alamat lengkap</label><input id="new-address" required></div>
+      <div class="field"><label>Kota</label><input id="new-city" value="Palu"></div>
+      <div class="field"><label>Tipe</label><select id="new-type"><option>Putra</option><option>Putri</option><option>Campur</option></select></div>
+      <div class="field"><label>Harga per bulan</label><input id="new-price" type="number" min="1" required></div>
+      <div class="field"><label>Kamar tersedia</label><input id="new-avail" type="number" min="0" value="1" required></div>
+      <div class="field wide"><label>Fasilitas (pisahkan koma)</label><input id="new-fac" placeholder="WiFi, AC, Parkir"></div>
+      <div class="field wide"><label>Deskripsi</label><textarea id="new-description" rows="2"></textarea></div>
+      <div class="field wide"><label>Foto kos (JPG, PNG, WEBP · maksimal 5 MB)</label><input id="new-image" type="file" accept="image/jpeg,image/png,image/webp" ${editingPropertyId?"":"required"} onchange="previewPropertyImage(this)"><img id="property-preview" style="display:none;max-width:240px;max-height:150px;object-fit:cover;border-radius:8px;margin-top:8px"></div>
+      <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="property-submit">${editingPropertyId?"Simpan perubahan":"Tambah kos"}</button>${editingPropertyId?'<button class="btn outline" type="button" onclick="resetPropertyForm()">Batal edit</button>':""}</div></form>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Foto</th><th>Properti</th><th>Area</th><th>Harga</th><th>Kamar</th><th>Aksi</th></tr></thead><tbody>${properties.map(p=>`<tr><td><img src="${escapeHtml(imageUrl(p.image))}" style="width:64px;height:48px;object-fit:cover;border-radius:5px" onerror="this.style.display='none'"></td><td>${escapeHtml(p.name)}</td><td>${escapeHtml(p.area)}</td><td>${money(p.price)}</td><td>${p.available}</td><td><button class="table-action" onclick="editProperty(${p.id})">Edit</button> · <button class="table-action" onclick="deleteProperty(${p.id})">Hapus</button></td></tr>`).join("")||'<tr><td colspan="6">Belum ada data kos.</td></tr>'}</tbody></table></div>`;
+    }else if(tab==="people"){
+      const r=await api("/admin/bookings");const rows=r.data||[];
+      const unique=[...new Map(rows.map(b=>[b.user_email,b])).values()];
+      c.innerHTML=`<h1>Data Penghuni</h1><p>Pengguna yang pernah mengajukan booking.</p><div class="table-wrap"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Properti</th><th>Status</th></tr></thead><tbody>${unique.map(b=>`<tr><td>${escapeHtml(b.user_name)}</td><td>${escapeHtml(b.user_email)}</td><td>${escapeHtml(b.property_name)}</td><td>${statusLabel(b.status)}</td></tr>`).join("")||'<tr><td colspan="4">Belum ada data penghuni.</td></tr>'}</tbody></table></div>`;
+    }else{
+      c.innerHTML=`<h1>Menu tidak tersedia</h1><p>Bagian yang dipilih tidak tersedia pada sistem KOSTARA.</p>`;
+    }
+  }catch(error){c.innerHTML=`<h1>Terjadi kesalahan</h1><p>${escapeHtml(error.message)}</p>`;}
+}
+function bookingTable(list){
+  if(!list.length)return'<div class="empty">Belum ada permintaan booking.</div>';
+  return `<div class="table-wrap"><table class="table"><thead><tr><th>Calon penghuni</th><th>Properti</th><th>Rencana masuk</th><th>Status</th></tr></thead><tbody>${list.map(b=>`<tr><td><strong>${escapeHtml(b.user_name||"Pengguna")}</strong><br><span style="color:var(--grey)">${escapeHtml(b.user_email||"")}</span></td><td>${escapeHtml(b.property_name||"")}</td><td>${String(b.check_in).slice(0,10)}</td><td><select onchange="changeStatus(${b.id},this.value)"><option value="pending" ${b.status==="pending"?"selected":""}>Menunggu</option><option value="approved" ${b.status==="approved"?"selected":""}>Disetujui</option><option value="rejected" ${b.status==="rejected"?"selected":""}>Ditolak</option></select></td></tr>`).join("")}</tbody></table></div>`;
+}
+async function changeStatus(id,status){
+  try{await api(`/admin/bookings/${id}/status`,{method:"PUT",body:JSON.stringify({status})});toast("Status booking diperbarui.");await adminTab("bookings",document.querySelectorAll(".admin-sidebar button")[1]);}
+  catch(error){toast(error.message);}
+}
+function previewPropertyImage(input){
+  const file=input.files?.[0],preview=document.getElementById("property-preview");if(!file||!preview)return;
+  if(file.size>5*1024*1024){toast("Ukuran foto maksimal 5 MB.");input.value="";preview.style.display="none";return;}
+  preview.src=URL.createObjectURL(file);preview.style.display="block";
+}
+function resetPropertyForm(){editingPropertyId=null;adminTab("catalog",document.querySelectorAll(".admin-sidebar button")[2]);}
+function editProperty(id){
+  const p=properties.find(x=>x.id===Number(id));if(!p)return;
+  editingPropertyId=p.id;
+  document.getElementById("new-name").value=p.name;
+  document.getElementById("new-address").value=p.address||"";
+  document.getElementById("new-city").value=p.city||p.area||"Palu";
+  document.getElementById("new-type").value=p.type||"Campur";
+  document.getElementById("new-price").value=p.price;
+  document.getElementById("new-avail").value=p.available;
+  document.getElementById("new-fac").value=p.facilities.join(", ");
+  document.getElementById("new-description").value=p.description||"";
+  document.getElementById("property-submit").textContent="Simpan perubahan";
+  document.getElementById("property-preview").src=imageUrl(p.image);
+  document.getElementById("property-preview").style.display="block";
+  document.getElementById("new-image").required=false;
+  document.getElementById("property-form").scrollIntoView({behavior:"smooth"});
+}
+async function saveProperty(e){
+  e.preventDefault();
+  const file=document.getElementById("new-image").files[0];
+  if(file&&file.size>5*1024*1024){toast("Ukuran foto maksimal 5 MB.");return;}
+  if(!editingPropertyId&&!file){toast("Pilih foto kos terlebih dahulu.");return;}
+  const form=new FormData();
+  form.append("name",document.getElementById("new-name").value.trim());
+  form.append("address",document.getElementById("new-address").value.trim());
+  form.append("city",document.getElementById("new-city").value.trim());
+  form.append("type",document.getElementById("new-type").value);
+  form.append("price",document.getElementById("new-price").value);
+  form.append("available_rooms",document.getElementById("new-avail").value);
+  form.append("facilities",document.getElementById("new-fac").value);
+  form.append("description",document.getElementById("new-description").value);
+  if(file)form.append("image",file);
+  try{
+    const path=editingPropertyId?`/properties/${editingPropertyId}`:"/properties";
+    await api(path,{method:editingPropertyId?"PUT":"POST",body:form});
+    toast(editingPropertyId?"Data kos berhasil diperbarui.":"Kos berhasil ditambahkan.");
+    editingPropertyId=null;await loadProperties();await adminTab("catalog",document.querySelectorAll(".admin-sidebar button")[2]);
+  }catch(error){toast(error.message);}
+}
+async function deleteProperty(id){
+  if(!confirm("Hapus properti ini dari katalog?"))return;
+  try{await api(`/properties/${id}`,{method:"DELETE"});toast("Properti berhasil dihapus.");await loadProperties();await adminTab("catalog",document.querySelectorAll(".admin-sidebar button")[2]);}
+  catch(error){toast(error.message);}
+}
+async function initKostara(){
+  await loadProperties();
+  await restoreSession();
+  if(location.pathname==="/admin"){adminLoginPage();}
+  document.querySelectorAll(".property-photo img,.hero-image img,.band-image img,.detail-gallery img").forEach(img=>{
+    img.addEventListener("error",()=>{img.style.background="#e8e1d6";},{once:true});
+  });
+}
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Escape"&&document.getElementById("auth-page")?.classList.contains("active"))exitAuth();
+});
+initKostara();
+</script>
+
+
+</body>
+</html>
